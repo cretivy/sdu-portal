@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shandong University — International Student Admissions Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="sdu-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#8b1520" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="23" fill="none" stroke="#8b1520" stroke-width="1.2" />
+            <path d="M32 14 L44 38 L20 38 Z" fill="none" stroke="#8b1520" stroke-width="2" />
+            <path d="M32 19 L32 38 M26 30 L38 30" stroke="#8b1520" stroke-width="2" />
+            <text x="32" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="#8b1520" font-family="Georgia, serif">1901</text>
+          </svg>
+        </div>
+        <div>
+          <div class="cn-title">山东大学</div>
+          <h1>SHANDONG UNIVERSITY</h1>
+          <p class="subtitle">International Student Admissions Portal</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Applicant Login / Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="toggle-password" class="toggle-pw" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="login-error" role="alert" hidden>
+          Invalid username or password. Please check your credentials and try again.
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Sign In to Portal</button>
+      </form>
+
+      <div class="login-footer">
+        <p>Department of International Affairs / International Student Admissions Office</p>
+        <p>27 Shanda Nanlu, Jinan, Shandong Province, 250100, P.R. China</p>
+        <p>Tel: +86-531-88364854 &nbsp;|&nbsp; Email: admission@sdu.edu.cn</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTAL DASHBOARD VIEW -->
+  <div id="portal-view" class="portal-wrapper" hidden>
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <div class="topbar-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#ffffff" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="23" fill="none" stroke="#ffffff" stroke-width="1.2" />
+            <path d="M32 15 L43 38 L21 38 Z" fill="none" stroke="#ffffff" stroke-width="2" />
+            <text x="32" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff" font-family="Georgia, serif">1901</text>
+          </svg>
+        </div>
+        <div>
+          <div class="topbar-title">Shandong University <span class="topbar-cn">山东大学</span></div>
+          <div class="topbar-sub">International Student Admissions System &bull; 2027/2028 Academic Year</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <span class="user-avatar">AC</span>
+          <div class="user-meta">
+            <span class="user-name">Alisher Chorikulov</span>
+            <span class="user-id">@choriqulov_09</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-outline-light">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="portal-body">
+      <aside class="sidebar no-print">
+        <nav class="nav-menu" aria-label="Portal sections">
+          <button class="nav-item active" data-tab="overview">
+            <span class="nav-dot"></span> Application Overview
+          </button>
+          <button class="nav-item" data-tab="letter">
+            <span class="nav-dot"></span> Conditional Pre-Admission Letter
+          </button>
+          <button class="nav-item" data-tab="scholarship">
+            <span class="nav-dot"></span> Scholarship &amp; Documents
+          </button>
+          <button class="nav-item" data-tab="profile">
+            <span class="nav-dot"></span> Applicant Profile &amp; Contact
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-label">Application ID</div>
+          <div class="sidebar-card-value mono">SDU20270422-891</div>
+          <div class="sidebar-card-label" style="margin-top: 12px;">Decision Date</div>
+          <div class="sidebar-card-value">December 11, 2026</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <!-- TAB: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="status-banner">
+            <div>
+              <span class="badge-success">Conditionally Accepted</span>
+              <h2>Congratulations, Mr. Alisher Chorikulov!</h2>
+              <p>
+                Your application for the <strong>2027/2028 Undergraduate Bachelor's Degree Program</strong>
+                has been reviewed and conditionally accepted by the Admissions Committee of Shandong University.
+              </p>
+            </div>
+            <button class="btn-primary" data-jump="letter">View Official Letter</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Program Details</h3>
+              <dl class="info-list">
+                <div>
+                  <dt>Application ID</dt>
+                  <dd class="mono">SDU20270422-891</dd>
+                </div>
+                <div>
+                  <dt>Faculty / School</dt>
+                  <dd>School of Economics / School of Political Science and Public Administration</dd>
+                </div>
+                <div>
+                  <dt>Program / Major</dt>
+                  <dd>International Economics and Trade / International Politics</dd>
+                </div>
+                <div>
+                  <dt>Degree Level</dt>
+                  <dd>Bachelor's Degree (Undergraduate)</dd>
+                </div>
+                <div>
+                  <dt>Medium of Instruction</dt>
+                  <dd>English / Chinese (with 1-Year Preparatory Language Program)</dd>
+                </div>
+                <div>
+                  <dt>Program Duration</dt>
+                  <dd>4 Years (September 2027 – July 2031)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <h3>Admission &amp; Scholarship Progress</h3>
+              <ol class="timeline">
+                <li class="done">
+                  <div class="tl-title">Application Submitted &amp; Verified</div>
+                  <div class="tl-desc">Academic record, English proficiency, and legal competition achievements verified.</div>
+                </li>
+                <li class="done">
+                  <div class="tl-title">Conditional Pre-Admission Issued</div>
+                  <div class="tl-desc">Issued on December 11, 2026 by International Student Admissions Office.</div>
+                </li>
+                <li class="current">
+                  <div class="tl-title">CSC / SDU Scholarship Review</div>
+                  <div class="tl-desc">Nominated for Full Tuition &amp; Stipend Coverage (Agency No. 10422).</div>
+                </li>
+                <li>
+                  <div class="tl-title">Official Admission Notice &amp; JW201/JW202</div>
+                  <div class="tl-desc">To be issued upon final approval of the China Scholarship Council.</div>
+                </li>
+                <li>
+                  <div class="tl-title">Central Campus Registration (Jinan)</div>
+                  <div class="tl-desc">Expected arrival in early September 2027.</div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: LETTER -->
+        <section id="tab-letter" class="tab-panel">
+          <div class="letter-actions no-print">
+            <div>
+              <h2>Conditional Pre-Admission Letter</h2>
+              <p class="muted">Valid for scholarship application to the China Scholarship Council (Agency No. 10422).</p>
+            </div>
+            <button id="print-letter-btn" class="btn-primary">Print / Save as PDF</button>
+          </div>
+
+          <article class="letter-paper">
+            <div class="letter-header">
+              <div class="letter-logo-row">
+                <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" fill="none" stroke="#8b1520" stroke-width="2.5" />
+                  <circle cx="32" cy="32" r="23" fill="none" stroke="#8b1520" stroke-width="1.2" />
+                  <path d="M32 14 L44 38 L20 38 Z" fill="none" stroke="#8b1520" stroke-width="2" />
+                  <path d="M32 19 L32 38 M26 30 L38 30" stroke="#8b1520" stroke-width="2" />
+                  <text x="32" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="#8b1520" font-family="Georgia, serif">1901</text>
+                </svg>
+                <div class="letter-uni-text">
+                  <div class="letter-cn">山东大学</div>
+                  <div class="letter-en">SHANDONG UNIVERSITY</div>
+                </div>
+              </div>
+              <div class="letter-dept">Department of International Affairs / International Student Admissions Office</div>
+              <div class="letter-addr">27 Shanda Nanlu, Jinan, Shandong Province, 250100, P.R. China</div>
+              <div class="letter-contact">Tel: +86-531-88364854 &nbsp;|&nbsp; Email: admission@sdu.edu.cn &nbsp;|&nbsp; Web: www.istudy.sdu.edu.cn</div>
+            </div>
+
+            <hr class="letter-rule" />
+
+            <div class="letter-body">
+              <p class="letter-date">December 11, 2026</p>
+
+              <p class="letter-recipient">
+                Mr. Alisher Chorikulov<br />
+                Republic of Uzbekistan
+              </p>
+
+              <p class="letter-subject">
+                <strong>Re: Conditional pre-admission, Undergraduate Degree Program, 2027/2028 Academic Year</strong>
+              </p>
+
+              <p>Dear Mr. Alisher Chorikulov,</p>
+
+              <p>
+                On behalf of the Admissions Committee of Shandong University, I am pleased to confirm that your application
+                for admission to an undergraduate Bachelor's degree program for the 2027/2028 academic year has been
+                reviewed and conditionally accepted. Your application is recorded under Application ID
+                <strong>SDU20270422-891</strong>. The committee reached this decision on the strength of your academic
+                record, your verified English proficiency, and your achievements in national and regional legal competitions.
+              </p>
+
+              <p>You have been conditionally admitted to the following program of study, on the terms set out here:</p>
+
+              <ul class="letter-terms">
+                <li><strong>Faculty / School:</strong> School of Economics / School of Political Science and Public Administration</li>
+                <li><strong>Program / Major:</strong> International Economics and Trade / International Politics</li>
+                <li><strong>Degree Level:</strong> Bachelor's Degree (Undergraduate)</li>
+                <li><strong>Medium of Instruction:</strong> English / Chinese (with 1-Year Preparatory Language Program)</li>
+                <li><strong>Program Duration:</strong> 4 Years (September 2027 – July 2031)</li>
+                <li><strong>Scholarship Status:</strong> Nominated for Full Tuition &amp; Stipend Coverage (CSC / SDU Scholarship)</li>
+              </ul>
+
+              <p>
+                This pre-admission letter is valid for your scholarship application to the China Scholarship Council
+                (Agency No. 10422). Upon final approval of the scholarship, the official Admission Notice and Visa
+                Application for Study in China (Form JW201/JW202) will be issued to you.
+              </p>
+
+              <p>
+                You are expected to arrive at Shandong University (Central Campus, Jinan) during the official registration
+                period in early September 2027; exact dates will be specified in your final Admission Notice. Please bring
+                your original high school diploma and transcript, your valid passport, and the Foreigner Physical Examination
+                Form upon arrival for final registration. Any question before then may be directed to the International
+                Student Admissions Office at +86-531-88364854 or admission@sdu.edu.cn.
+              </p>
+
+              <p>
+                We congratulate you on your academic accomplishments and look forward to welcoming you to Shandong
+                University in Jinan, China.
+              </p>
+
+              <div class="letter-signoff">
+                <div>
+                  <p>Sincerely,</p>
+                  <div class="signature-script">J. Kelli</div>
+                  <div class="signatory-name">JIM KELLI</div>
+                  <div>International Student Admissions Office</div>
+                  <div>Shandong University</div>
+                </div>
+                <div class="official-stamp" aria-label="Official Admissions Office Stamp">
+                  <svg viewBox="0 0 120 120" width="110" height="110">
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="#b91c1c" stroke-width="2.5" opacity="0.82" />
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#b91c1c" stroke-width="1" opacity="0.82" />
+                    <polygon points="60,40 65,55 81,55 68,64 73,79 60,70 47,79 52,64 39,55 55,55" fill="#b91c1c" opacity="0.78" />
+                    <text x="60" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b91c1c" opacity="0.85">SHANDONG UNIVERSITY</text>
+                    <text x="60" y="99" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b91c1c" opacity="0.85">ADMISSIONS OFFICE</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB: SCHOLARSHIP & DOCUMENTS -->
+        <section id="tab-scholarship" class="tab-panel">
+          <div class="card">
+            <h3>Scholarship Nomination Status</h3>
+            <div class="scholarship-box">
+              <div>
+                <div class="badge-gold">CSC / SDU Scholarship Nominee</div>
+                <h4>Full Tuition &amp; Stipend Coverage</h4>
+                <p class="muted">
+                  China Scholarship Council (CSC) Agency No.: <strong class="mono">10422</strong>
+                </p>
+              </div>
+              <div class="status-pill-pending">Awaiting Final CSC Approval</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <h3>Required Documents Checklist</h3>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <span class="doc-status ready">Verified</span>
+                <div>
+                  <strong>Academic Record &amp; Achievements</strong>
+                  <p>High school academic record and national/regional legal competition certificates.</p>
+                </div>
+              </li>
+              <li class="doc-item">
+                <span class="doc-status ready">Verified</span>
+                <div>
+                  <strong>English Proficiency</strong>
+                  <p>Verified English proficiency accepted by the Admissions Committee.</p>
+                </div>
+              </li>
+              <li class="doc-item">
+                <span class="doc-status pending">Pending CSC</span>
+                <div>
+                  <strong>Official Admission Notice &amp; Form JW201/JW202</strong>
+                  <p>Will be issued after final approval by the China Scholarship Council.</p>
+                </div>
+              </li>
+              <li class="doc-item">
+                <span class="doc-status arrival">On Arrival (Sept 2027)</span>
+                <div>
+                  <strong>Original Registration Documents</strong>
+                  <p>Original high school diploma &amp; transcript, valid passport, and Foreigner Physical Examination Form.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- TAB: PROFILE & CONTACT -->
+        <section id="tab-profile" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Applicant Information</h3>
+              <dl class="info-list">
+                <div>
+                  <dt>Full Name</dt>
+                  <dd>Alisher Chorikulov</dd>
+                </div>
+                <div>
+                  <dt>Portal Login</dt>
+                  <dd class="mono">choriqulov_09</dd>
+                </div>
+                <div>
+                  <dt>Country / Citizenship</dt>
+                  <dd>Republic of Uzbekistan</dd>
+                </div>
+                <div>
+                  <dt>Application ID</dt>
+                  <dd class="mono">SDU20270422-891</dd>
+                </div>
+                <div>
+                  <dt>Campus</dt>
+                  <dd>Central Campus, Jinan</dd>
+                </div>
+                <div>
+                  <dt>Expected Arrival</dt>
+                  <dd>Early September 2027</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <h3>International Student Admissions Office</h3>
+              <dl class="info-list">
+                <div>
+                  <dt>University</dt>
+                  <dd>Shandong University (山东大学)</dd>
+                </div>
+                <div>
+                  <dt>Department</dt>
+                  <dd>Department of International Affairs</dd>
+                </div>
+                <div>
+                  <dt>Address</dt>
+                  <dd>27 Shanda Nanlu, Jinan, Shandong Province, 250100, P.R. China</dd>
+                </div>
+                <div>
+                  <dt>Telephone</dt>
+                  <dd>+86-531-88364854</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>admission@sdu.edu.cn</dd>
+                </div>
+                <div>
+                  <dt>Admissions Officer</dt>
+                  <dd>Jim Kelli</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
